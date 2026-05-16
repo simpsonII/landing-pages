@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>성수 브루잉 갤러리 - 기획 전시 안내</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+KR:wght@100;300;400;500;700&display=swap');
+        
+        :root {
+            --cafe-primary: #1a1a1a;
+            --cafe-accent: #d97706; /* Warm amber for cafe vibe */
+        }
+
+        body { 
+            font-family: 'Noto Sans KR', sans-serif; 
+            background-color: #fafafa; 
+            color: var(--cafe-primary);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .font-serif-en {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .glass-header {
+            background: rgba(250, 250, 250, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* Mobile Menu Animation */
+        #mobile-menu {
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateX(100%);
+        }
+        #mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        /* Advanced Scroll Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Parallax Background Effect */
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        /* Image Hover Zoom */
+        .image-hover-zoom {
+            overflow: hidden;
+            position: relative;
+        }
+        .image-hover-zoom img {
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .image-hover-zoom:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Custom selection color */
+        ::selection {
+            background-color: var(--cafe-accent);
+            color: white;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Header Navigation -->
+    <nav class="glass-header fixed top-0 w-full z-50 transition-all duration-300 py-4">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="#home" class="font-serif-en text-xl md:text-2xl font-bold tracking-widest text-gray-900">SEONGSU BREWING</a>
+            <div class="hidden md:flex gap-8 text-sm font-medium tracking-widest text-gray-500 uppercase">
+                <a href="#home" class="hover:text-black transition duration-300">Home</a>
+                <a href="#about" class="hover:text-black transition duration-300">About</a>
+                <a href="#space" class="hover:text-black transition duration-300">Gallery</a>
+                <a href="#visit" class="hover:text-black transition duration-300">Visit</a>
+            </div>
+            <button id="menu-toggle" class="md:hidden text-gray-800 text-xl focus:outline-none"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Mobile Slide Menu -->
+    <div id="mobile-menu-overlay" class="fixed inset-0 bg-black/60 z-[140] hidden opacity-0 transition-opacity duration-300 backdrop-blur-sm"></div>
+    <div id="mobile-menu" class="fixed top-0 right-0 w-[280px] h-full bg-[#fafafa] z-[150] shadow-2xl flex flex-col p-8 md:hidden">
+        <div class="flex justify-between items-center mb-16">
+            <span class="font-serif-en font-bold text-xl tracking-widest text-gray-900">MENU</span>
+            <button id="menu-close" class="text-gray-400 hover:text-gray-900 text-2xl transition"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <nav class="flex flex-col space-y-8 text-lg font-serif-en tracking-widest text-gray-600">
+            <a href="#home" class="mobile-nav-link hover:text-black transition">Home</a>
+            <a href="#about" class="mobile-nav-link hover:text-black transition">About Exhibition</a>
+            <a href="#space" class="mobile-nav-link hover:text-black transition">Gallery Space</a>
+            <a href="#visit" class="mobile-nav-link hover:text-black transition">Plan Your Visit</a>
+        </nav>
+        <div class="mt-auto pt-8 border-t border-gray-200">
+            <button class="w-full py-4 bg-black text-white text-xs tracking-widest uppercase font-bold hover:bg-gray-800 transition" onclick="alert('예약 및 대관 문의 페이지로 이동합니다.')">Inquiry</button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <header id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Hero Background using provided link -->
+        <div class="absolute inset-0 parallax-bg" style="background-image: url('https://i.imgur.com/i2FNLb7.jpeg');">
+            <div class="absolute inset-0 bg-black/50"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-6 mt-16 text-white w-full max-w-4xl">
+            <p class="fade-up text-sm md:text-base tracking-[0.3em] uppercase mb-4 text-gray-200 font-light" style="transition-delay: 100ms;">Art & Coffee Experience</p>
+            <h1 class="fade-up text-4xl md:text-6xl lg:text-7xl font-bold mb-6 font-serif-en leading-tight" style="transition-delay: 300ms;">
+                The Silence of Space
+            </h1>
+            <p class="fade-up text-lg md:text-xl font-light mb-10 text-gray-300 break-keep" style="transition-delay: 500ms;">
+                성수 브루잉 카페의 첫 번째 기획 전시<br>
+                커피 향과 함께 머무는 여백의 미학
+            </p>
+            <div class="fade-up" style="transition-delay: 700ms;">
+                <a href="#about" class="inline-block bg-white text-black px-10 py-4 text-sm tracking-widest uppercase font-medium hover:bg-gray-200 transition duration-300">Explore Exhibition</a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-white animate-bounce fade-up" style="transition-delay: 900ms;">
+            <a href="#about"><i class="fa-solid fa-arrow-down-long text-xl opacity-70 hover:opacity-100 transition"></i></a>
+        </div>
+    </header>
+
+    <!-- About Exhibition -->
+    <section id="about" class="py-32 bg-white">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center gap-16 lg:gap-24">
+            <div class="w-full md:w-1/2 space-y-8">
+                <div class="fade-up">
+                    <h2 class="text-xs font-bold tracking-[0.2em] text-gray-400 uppercase mb-4">Introduction</h2>
+                    <h3 class="text-3xl md:text-4xl lg:text-5xl font-serif-en font-bold text-gray-900 leading-snug">Art Meets<br>Brewing Culture.</h3>
+                </div>
+                <p class="fade-up text-gray-500 leading-relaxed font-light break-keep text-justify" style="transition-delay: 100ms;">
+                    성수 브루잉은 단순한 카페를 넘어, 영감을 나누는 복합 문화 공간을 지향합니다. 이번 전시는 인더스트리얼 감성이 살아있는 팝업홀에서 진행되며, 국내 유망 미디어 아트 작가 4인의 시선으로 재해석된 '공간 속의 빛과 그림자'를 선보입니다. 따뜻한 스페셜티 커피 한 잔과 함께 온전한 몰입의 시간을 경험해 보세요.
+                </p>
+                <div class="fade-up pt-6 flex items-center gap-8 border-t border-gray-100" style="transition-delay: 200ms;">
+                    <div>
+                        <p class="text-xs text-gray-400 uppercase tracking-widest mb-2 font-bold">Period</p>
+                        <p class="font-medium text-gray-800 tracking-wide">2026. 08. 10 - 08. 30</p>
+                    </div>
+                    <div class="w-px h-10 bg-gray-200"></div>
+                    <div>
+                        <p class="text-xs text-gray-400 uppercase tracking-widest mb-2 font-bold">Time</p>
+                        <p class="font-medium text-gray-800 tracking-wide">11:00 AM - 21:00 PM</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Image 1 -->
+            <div class="w-full md:w-1/2 fade-up" style="transition-delay: 300ms;">
+                <div class="image-hover-zoom">
+                    <img src="https://i.imgur.com/OaebeEF.jpeg" alt="Exhibition View 1" class="w-full h-[500px] lg:h-[650px] object-cover shadow-2xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Space Gallery Section -->
+    <section id="space" class="py-32 bg-[#fafafa]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20 fade-up">
+                <h2 class="text-xs font-bold tracking-[0.2em] text-gray-400 uppercase mb-3">Our Gallery</h2>
+                <h3 class="text-3xl md:text-4xl lg:text-5xl font-serif-en font-bold text-gray-900">The Pop-up Hall</h3>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20">
+                
+                <!-- Image 2 -->
+                <div class="flex flex-col gap-6 fade-up">
+                    <div class="image-hover-zoom w-full h-[400px] md:h-[600px] shadow-lg">
+                        <img src="https://i.imgur.com/B3v8AQr.jpeg" alt="Space View 1" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex justify-between items-center text-sm border-b border-gray-200 pb-4">
+                        <span class="font-bold text-gray-800 uppercase tracking-widest">Main Exhibition Zone</span>
+                        <span class="text-gray-400 font-serif-en italic">01</span>
+                    </div>
+                    <p class="text-gray-500 text-sm font-light leading-relaxed break-keep">
+                        3.5m의 노출 콘크리트 층고가 돋보이는 메인 전시 공간입니다. 러프한 텍스처와 미니멀한 조명이 만나 작품에 깊이를 더합니다.
+                    </p>
+                </div>
+
+                <!-- Image 3 -->
+                <div class="flex flex-col gap-6 md:mt-32 fade-up" style="transition-delay: 200ms;">
+                    <div class="image-hover-zoom w-full h-[400px] md:h-[600px] shadow-lg">
+                        <img src="https://i.imgur.com/ArN1isy.jpeg" alt="Space View 2" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex justify-between items-center text-sm border-b border-gray-200 pb-4">
+                        <span class="font-bold text-gray-800 uppercase tracking-widest">Media Art Room</span>
+                        <span class="text-gray-400 font-serif-en italic">02</span>
+                    </div>
+                    <p class="text-gray-500 text-sm font-light leading-relaxed break-keep">
+                        완벽한 암막과 몰입감을 제공하는 미디어 아트 룸입니다. 스페셜티 커피를 들고 들어와 편안하게 감상할 수 있도록 설계되었습니다.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Visit & Information -->
+    <section id="visit" class="py-32 bg-gray-900 text-white relative overflow-hidden">
+        <!-- Abstract subtle background element -->
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-[#d97706] rounded-full blur-[150px] opacity-20 pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-600 rounded-full blur-[150px] opacity-10 pointer-events-none"></div>
+        
+        <div class="max-w-6xl mx-auto px-6 relative z-10 grid grid-cols-1 md:grid-cols-2 gap-16 lg:gap-24 items-center">
+            <div class="fade-up">
+                <h2 class="text-4xl lg:text-5xl font-serif-en font-bold mb-10">Plan Your Visit</h2>
+                <div class="space-y-8 text-gray-300 font-light">
+                    <div class="border-l-2 border-[#d97706] pl-6">
+                        <p class="text-xs uppercase tracking-widest text-gray-400 font-bold mb-3">Location</p>
+                        <p class="text-lg tracking-wide leading-relaxed">서울 성동구 연무장길 14<br>성수 브루잉 팝업홀 B1-1F</p>
+                    </div>
+                    <div class="border-l-2 border-gray-700 pl-6">
+                        <p class="text-xs uppercase tracking-widest text-gray-400 font-bold mb-3">Notice</p>
+                        <p class="leading-loose text-sm break-keep">
+                            - 갤러리 입장은 카페에서 1인 1음료 주문 시 무료입니다.<br>
+                            - 상업적 촬영은 제한되며, 주차는 인근 공영주차장을 이용 바랍니다.<br>
+                            - 전시 및 대관 관련 문의는 하단 버튼을 통해 부탁드립니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex flex-col justify-center gap-8 fade-up" style="transition-delay: 200ms;">
+                <div class="w-full h-64 md:h-80 overflow-hidden grayscale opacity-80 border border-gray-700 image-hover-zoom">
+                    <img src="https://i.imgur.com/i2FNLb7.jpeg" class="w-full h-full object-cover">
+                </div>
+                <button class="w-full bg-white text-black py-5 font-bold tracking-widest uppercase text-sm hover:bg-[#d97706] hover:text-white transition duration-500 shadow-xl" onclick="alert('예약 및 대관 문의 페이지로 이동합니다.')">
+                    Inquiry for Booking
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 bg-black border-t border-gray-900 text-center md:text-left">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 uppercase tracking-widest">
+            <div class="mb-6 md:mb-0 flex flex-col md:flex-row md:items-center gap-2 md:gap-4">
+                <span class="font-serif-en font-bold text-white text-xl">SEONGSU BREWING</span>
+                <span>© 2026 All Rights Reserved.</span>
+            </div>
+            <div class="flex gap-8">
+                <a href="#" class="hover:text-white transition duration-300"><i class="fa-brands fa-instagram text-xl"></i></a>
+                <a href="#" class="hover:text-white transition duration-300"><i class="fa-regular fa-envelope text-xl"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobile Menu Logic
+            const menuToggle = document.getElementById('menu-toggle');
+            const menuClose = document.getElementById('menu-close');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileOverlay = document.getElementById('mobile-menu-overlay');
+            const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+            function toggleMenu(show) {
+                if(show) {
+                    mobileOverlay.classList.remove('hidden');
+                    // Add slight delay to allow display:block to apply before opacity transition
+                    setTimeout(() => mobileOverlay.classList.add('opacity-100'), 10);
+                    mobileMenu.classList.add('open');
+                    document.body.style.overflow = 'hidden'; // Prevent scrolling
+                } else {
+                    mobileOverlay.classList.remove('opacity-100');
+                    mobileMenu.classList.remove('open');
+                    document.body.style.overflow = '';
+                    setTimeout(() => mobileOverlay.classList.add('hidden'), 300);
+                }
+            }
+
+            menuToggle?.addEventListener('click', () => toggleMenu(true));
+            menuClose?.addEventListener('click', () => toggleMenu(false));
+            mobileOverlay?.addEventListener('click', () => toggleMenu(false));
+            
+            // Close mobile menu when a link is clicked
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    toggleMenu(false);
+                });
+            });
+
+            // 2. Intersection Observer for Fade-up Animations
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px 0px -100px 0px', // Trigger slightly before it comes fully into view
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); // Run animation only once
+                    }
+                });
+            }, observerOptions);
+
+            // Select all elements with fade-up class
+            const fadeElements = document.querySelectorAll('.fade-up');
+            fadeElements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
